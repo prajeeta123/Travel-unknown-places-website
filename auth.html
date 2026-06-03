@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a Hidden Places Explorer account to save secret locations, write reviews, and unlock personalized recommendations.">
+  <title>Login & Sign Up - Hidden Places Explorer</title>
+  
+  <!-- CDNs: FontAwesome, Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <!-- Sticky Navigation Header -->
+  <header class="header scrolled">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-compass"></i>
+        <span>Hidden Places</span>
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="explore.html" class="nav-link">Explore</a>
+        <a href="map.html" class="nav-link">Interactive Map</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Injected dynamically via app.js -->
+        <div class="theme-toggle" title="Toggle Theme">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </div>
+      </div>
+      
+      <div class="mobile-nav-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Auth Main Layout Container -->
+  <main class="auth-main flex-center">
+    <div class="auth-card glass-effect animate-fade-in-up">
+      <!-- Toggle headers -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login">Login</button>
+        <button class="auth-tab" id="tab-signup">Register</button>
+      </div>
+
+      <!-- Login Form Panel -->
+      <div class="auth-panel" id="panel-login">
+        <div class="panel-header">
+          <h2>Welcome Back</h2>
+          <p>Sign in to view your saved places and add secret logs.</p>
+        </div>
+        
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <div class="auth-input-wrapper">
+              <input type="email" id="login-email" placeholder="email@example.com" required autocomplete="email">
+              <i class="fas fa-envelope"></i>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="auth-input-wrapper">
+              <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+              <i class="fas fa-lock"></i>
+            </div>
+          </div>
+
+          <div class="auth-helper-row">
+            <label class="checkbox-wrapper">
+              <input type="checkbox" id="login-remember">
+              <span>Remember Me</span>
+            </label>
+            <a href="#" class="forgot-link" id="forgot-password-link">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary auth-submit-btn" id="login-submit">
+            <span>Sign In</span>
+            <i class="fas fa-sign-in-alt"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Registration Form Panel -->
+      <div class="auth-panel" id="panel-signup" style="display: none;">
+        <div class="panel-header">
+          <h2>Create Account</h2>
+          <p>Join our offbeat network to share and save secret places.</p>
+        </div>
+        
+        <form id="signup-form">
+          <div class="form-group">
+            <label for="signup-username">Username</label>
+            <div class="auth-input-wrapper">
+              <input type="text" id="signup-username" placeholder="explorer_nomad" required autocomplete="username">
+              <i class="fas fa-user"></i>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="signup-email">Email Address</label>
+            <div class="auth-input-wrapper">
+              <input type="email" id="signup-email" placeholder="name@domain.com" required autocomplete="email">
+              <i class="fas fa-envelope"></i>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="auth-input-wrapper">
+              <input type="password" id="signup-password" placeholder="Min. 8 characters" required autocomplete="new-password">
+              <i class="fas fa-lock"></i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-confirm">Confirm Password</label>
+            <div class="auth-input-wrapper">
+              <input type="password" id="signup-confirm" placeholder="Re-type password" required autocomplete="new-password">
+              <i class="fas fa-shield-halved"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary auth-submit-btn" id="signup-submit">
+            <span>Create Account</span>
+            <i class="fas fa-user-plus"></i>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-logo">
+            <i class="fa-solid fa-compass"></i>
+            <span>Hidden Places</span>
+          </a>
+          <p class="footer-desc">Discover the extraordinary hidden gems, secret travel locations, and unique cultural experiences away from mainstream tourist crowds.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="explore.html" class="footer-link">Explore Places</a></li>
+            <li><a href="map.html" class="footer-link">Interactive Map</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Hidden Places Explorer. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/mockData.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/mockApi.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

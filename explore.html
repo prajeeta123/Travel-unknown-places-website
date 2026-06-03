@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search and filter through secret lakes, hidden villages, forests, waterfalls, and secluded beaches worldwide.">
+  <title>Explore Secret Places - Hidden Places Explorer</title>
+  
+  <!-- CDNs: FontAwesome and Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/explore.css">
+</head>
+<body>
+
+  <!-- Sticky Navigation Header -->
+  <header class="header scrolled">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-compass"></i>
+        <span>Hidden Places</span>
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="explore.html" class="nav-link active">Explore</a>
+        <a href="map.html" class="nav-link">Interactive Map</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Injected dynamically via app.js -->
+        <div class="theme-toggle" title="Toggle Theme">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </div>
+      </div>
+      
+      <div class="mobile-nav-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <main class="explore-main container">
+    <!-- Page Header -->
+    <div class="explore-header-section">
+      <h1>Explore Secret Destinations</h1>
+      <p>Apply filters to discover hidden gems around the world suited to your budget, style, and travel desires.</p>
+    </div>
+
+    <div class="explore-layout">
+      <!-- Collapsible Filters Sidebar -->
+      <aside class="filter-sidebar glass-effect" id="filter-sidebar">
+        <div class="sidebar-header">
+          <h3><i class="fa-solid fa-sliders"></i> Filters</h3>
+          <button class="close-sidebar-btn" id="close-sidebar-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <form id="filter-form">
+          <!-- Text Search inside sidebar -->
+          <div class="filter-group">
+            <label for="search-input">Search Keyword</label>
+            <div class="sidebar-search-wrapper">
+              <input type="text" id="search-input" placeholder="Name, country, tips...">
+              <i class="fas fa-search"></i>
+            </div>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="filter-group">
+            <label for="filter-category">Category</label>
+            <select id="filter-category">
+              <option value="All">All Categories</option>
+              <option value="Waterfalls">Waterfalls</option>
+              <option value="Beaches">Beaches</option>
+              <option value="Mountains">Mountains</option>
+              <option value="Forests">Forests</option>
+              <option value="Villages">Villages</option>
+              <option value="Lakes">Lakes</option>
+              <option value="Caves">Caves</option>
+              <option value="Desert Gems">Desert Gems</option>
+            </select>
+          </div>
+
+          <!-- Country Filter (Populated dynamically) -->
+          <div class="filter-group">
+            <label for="filter-country">Country</label>
+            <select id="filter-country">
+              <option value="All">All Countries</option>
+            </select>
+          </div>
+
+          <!-- Difficulty -->
+          <div class="filter-group">
+            <label for="filter-difficulty">Difficulty Level</label>
+            <select id="filter-difficulty">
+              <option value="All">All Levels</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+
+          <!-- Season -->
+          <div class="filter-group">
+            <label for="filter-season">Best Season</label>
+            <select id="filter-season">
+              <option value="All">All Seasons</option>
+              <option value="Spring">Spring</option>
+              <option value="Summer">Summer</option>
+              <option value="Autumn">Autumn</option>
+              <option value="Winter">Winter</option>
+            </select>
+          </div>
+
+          <!-- Budget -->
+          <div class="filter-group">
+            <label for="filter-budget">Estimated Budget</label>
+            <select id="filter-budget">
+              <option value="All">All Budgets</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <!-- Minimum Rating -->
+          <div class="filter-group">
+            <label for="filter-rating">Minimum Rating</label>
+            <select id="filter-rating">
+              <option value="0">All Ratings</option>
+              <option value="4.5">★ 4.5 & Above</option>
+              <option value="4.7">★ 4.7 & Above</option>
+              <option value="4.9">★ 4.9 & Above</option>
+            </select>
+          </div>
+
+          <button type="button" id="clear-filters-btn" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 1rem;">
+            <i class="fas fa-trash-can"></i> Clear All Filters
+          </button>
+        </form>
+      </aside>
+
+      <!-- Main Results Display -->
+      <section class="results-section">
+        <!-- Results Bar -->
+        <div class="results-toolbar glass-effect">
+          <div class="results-count">
+            <button class="open-filters-btn btn btn-secondary btn-sm" id="open-filters-btn">
+              <i class="fa-solid fa-sliders"></i> Filters
+            </button>
+            <span id="items-count">Loading places...</span>
+          </div>
+          
+          <div class="results-sorting">
+            <label for="sort-select">Sort By</label>
+            <select id="sort-select">
+              <option value="popular">Most Popular</option>
+              <option value="rating">Highest Rated</option>
+              <option value="newest">Newest Discovery</option>
+              <option value="saved">Most Saved</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Places Grid -->
+        <div class="explore-grid grid-3" id="explore-grid">
+          <!-- Skeleton Loading States -->
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton-body">
+              <div class="skeleton skeleton-title"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text short"></div>
+              <div class="skeleton skeleton-btn"></div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton-body">
+              <div class="skeleton skeleton-title"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text short"></div>
+              <div class="skeleton skeleton-btn"></div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton-body">
+              <div class="skeleton skeleton-title"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text short"></div>
+              <div class="skeleton skeleton-btn"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Sticky Comparison Panel at the Bottom -->
+  <div class="comparison-bar glass-effect" id="comparison-bar">
+    <div class="container comparison-bar-content">
+      <div class="comparison-items-wrapper">
+        <span class="compare-heading">Compare Places (<span id="compare-count">0</span>/3):</span>
+        <div class="compare-chips" id="compare-chips">
+          <!-- Added place badges will render here -->
+        </div>
+      </div>
+      <div class="comparison-actions">
+        <button class="btn btn-secondary btn-sm" id="clear-compare-btn">Clear</button>
+        <button class="btn btn-primary btn-sm" id="compare-btn" disabled>Compare Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison Table Modal -->
+  <div class="modal comparison-modal" id="comparison-modal">
+    <div class="modal-close" id="close-compare-modal"><i class="fas fa-times"></i></div>
+    <div class="modal-container compare-modal-container">
+      <div class="compare-modal-header">
+        <h2>Side-by-Side Comparison</h2>
+        <p>Analyze these hidden gems to choose your next offbeat adventure.</p>
+      </div>
+      <div class="compare-table-wrapper" id="compare-table-wrapper">
+        <!-- Rendered comparison table goes here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Component -->
+  <footer class="footer" style="margin-top: 5rem;">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-logo">
+            <i class="fa-solid fa-compass"></i>
+            <span>Hidden Places</span>
+          </a>
+          <p class="footer-desc">Discover the extraordinary hidden gems, secret travel locations, and unique cultural experiences away from mainstream tourist crowds.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="explore.html" class="footer-link">Explore Places</a></li>
+            <li><a href="map.html" class="footer-link">Interactive Map</a></li>
+            <li><a href="dashboard.html" class="footer-link">User Dashboard</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="footer-title">Categories</h4>
+          <ul class="footer-links">
+            <li><a href="explore.html?category=Waterfalls" class="footer-link">Waterfalls</a></li>
+            <li><a href="explore.html?category=Beaches" class="footer-link">Secret Beaches</a></li>
+            <li><a href="explore.html?category=Mountains" class="footer-link">Mountains</a></li>
+            <li><a href="explore.html?category=Villages" class="footer-link">Villages</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="footer-title">Contact</h4>
+          <ul class="footer-links">
+            <li><span class="footer-info"><i class="fas fa-envelope"></i> hello@hiddenplaces.com</span></li>
+            <li><span class="footer-info"><i class="fas fa-phone"></i> +1 (555) 019-2834</span></li>
+            <li><span class="footer-info"><i class="fas fa-map-marker-alt"></i> Offbeat St 101, Horizon City</span></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Hidden Places Explorer. All rights reserved. Made for adventurous souls.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/mockData.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/mockApi.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/explore.js"></script>
+</body>
+</html>

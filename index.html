@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover unexplored travel destinations, secret waterfalls, secluded beaches, and offbeat adventures with Hidden Places Explorer.">
+  <title>Hidden Places Explorer - Discover Secret Travel Gems</title>
+  
+  <!-- CDNs: FontAwesome and Google Fonts (Outfit & Inter) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+  <!-- Sticky Navigation Header -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="logo" id="nav-logo-link">
+        <i class="fa-solid fa-compass"></i>
+        <span>Hidden Places</span>
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="explore.html" class="nav-link">Explore</a>
+        <a href="map.html" class="nav-link">Interactive Map</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Dynamically injected via app.js -->
+        <div class="theme-toggle" title="Toggle Theme">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </div>
+      </div>
+      
+      <div class="mobile-nav-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-bg-overlay"></div>
+      <div class="container hero-content animate-fade-in-up">
+        <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> The Road Less Traveled</span>
+        <h1 class="hero-title">Discover Hidden Places <br><span class="text-gradient">Beyond the Tourist Map</span></h1>
+        <p class="hero-subtitle">Explore secluded beaches, forgotten ruins, mountain villages, and pristine waterfalls curated by a community of offbeat explorers.</p>
+        
+        <!-- Search Bar Component -->
+        <div class="hero-search-box glass-effect">
+          <form id="hero-search-form" class="hero-search-form">
+            <div class="search-input-group">
+              <i class="fas fa-search search-icon"></i>
+              <input type="text" id="hero-search-query" placeholder="Search by name, country, or category..." required autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <span>Find Gems</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Popular Tags -->
+        <div class="hero-tags">
+          <span class="tags-label">Popular search:</span>
+          <a href="explore.html?category=Waterfalls" class="hero-tag">Waterfalls</a>
+          <a href="explore.html?category=Beaches" class="hero-tag">Secret Beaches</a>
+          <a href="explore.html?category=Villages" class="hero-tag">Mountain Villages</a>
+          <a href="explore.html?category=Caves" class="hero-tag">Caves</a>
+        </div>
+      </div>
+      
+      <div class="hero-scroll-indicator">
+        <span>Scroll to Explore</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </section>
+
+    <!-- Animated Counters Section -->
+    <section class="counters-section">
+      <div class="container grid-3">
+        <div class="counter-item text-center">
+          <div class="counter-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+          <h3 class="counter-number" data-target="140">0</h3>
+          <p class="counter-label">Secret Places Shared</p>
+        </div>
+        <div class="counter-item text-center">
+          <div class="counter-icon"><i class="fa-solid fa-users"></i></div>
+          <h3 class="counter-number" data-target="8500">0</h3>
+          <p class="counter-label">Active Explorers</p>
+        </div>
+        <div class="counter-item text-center">
+          <div class="counter-icon"><i class="fa-solid fa-route"></i></div>
+          <h3 class="counter-number" data-target="50">0</h3>
+          <p class="counter-label">Countries Covered</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section section-padding">
+      <div class="container">
+        <h2 class="section-title">Browse by Category</h2>
+        <p class="section-subtitle">What kind of hidden gem fits your curiosity? Discover spots sorted by unique landscapes.</p>
+        
+        <div class="categories-grid grid-4" id="categories-container">
+          <!-- Categories cards will go here -->
+          <a href="explore.html?category=Waterfalls" class="category-card glass-effect">
+            <div class="cat-icon"><i class="fa-solid fa-water"></i></div>
+            <h3 class="cat-name">Waterfalls</h3>
+            <span class="cat-count">Hidden Falls</span>
+          </a>
+          <a href="explore.html?category=Beaches" class="category-card glass-effect">
+            <div class="cat-icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+            <h3 class="cat-name">Beaches</h3>
+            <span class="cat-count">Secluded Shores</span>
+          </a>
+          <a href="explore.html?category=Mountains" class="category-card glass-effect">
+            <div class="cat-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+            <h3 class="cat-name">Mountains</h3>
+            <span class="cat-count">Silent Peaks</span>
+          </a>
+          <a href="explore.html?category=Forests" class="category-card glass-effect">
+            <div class="cat-icon"><i class="fa-solid fa-tree"></i></div>
+            <h3 class="cat-name">Forests</h3>
+            <span class="cat-count">Deep Woods</span>
+          </a>
+          <a href="explore.html?category=Villages" class="category-card glass-effect">
+            <div class="cat-icon"><i class="fa-solid fa-house-chimney-window"></i></div>
+            <h3 class="cat-name">Villages</h3>
+            <span class="cat-count">Quiet Settlements</span>
+          </a>
+          <a href="explore.html?category=Lakes" class="category-card glass-effect">
+            <div class="cat-icon"><i class="fa-solid fa-water-ladder"></i></div>
+            <h3 class="cat-name">Lakes</h3>
+            <span class="cat-count">Alpine Waters</span>
+          </a>
+          <a href="explore.html?category=Caves" class="category-card glass-effect">
+            <div class="cat-icon"><i class="fa-solid fa-dungeon"></i></div>
+            <h3 class="cat-name">Caves</h3>
+            <span class="cat-count">Underground Wonders</span>
+          </a>
+          <a href="explore.html?category=Desert Gems" class="category-card glass-effect">
+            <div class="cat-icon"><i class="fa-solid fa-sun-plant-wilt"></i></div>
+            <h3 class="cat-name">Desert Gems</h3>
+            <span class="cat-count">Oases & Arids</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="featured-section section-padding">
+      <div class="container">
+        <div class="featured-header">
+          <div>
+            <h2 class="section-title text-left" style="text-align: left; margin-bottom: 0.5rem;">Featured Secret Gems</h2>
+            <p class="section-subtitle" style="text-align: left; margin: 0; max-width: 500px;">Our most highly rated and freshly discovered spots hand-picked by travelers.</p>
+          </div>
+          <a href="explore.html" class="btn btn-outline">
+            <span>Explore All</span>
+            <i class="fas fa-compass"></i>
+          </a>
+        </div>
+        
+        <div class="featured-grid grid-3" id="featured-grid">
+          <!-- Dynamically populated in landing.js -->
+          <!-- Skeleton Card placeholders while loading -->
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton-body">
+              <div class="skeleton skeleton-title"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text short"></div>
+              <div class="skeleton skeleton-btn"></div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton-body">
+              <div class="skeleton skeleton-title"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text short"></div>
+              <div class="skeleton skeleton-btn"></div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton-body">
+              <div class="skeleton skeleton-title"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text short"></div>
+              <div class="skeleton skeleton-btn"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recently Viewed Section (conditional loading) -->
+    <section class="recent-section section-padding" id="recent-section" style="display: none;">
+      <div class="container">
+        <h2 class="section-title">Recently Viewed</h2>
+        <p class="section-subtitle">Pick up right where you left off in your travel planning.</p>
+        <div class="grid-3" id="recent-grid">
+          <!-- Dynamically loaded -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Traveler Stories Section -->
+    <section class="stories-section section-padding">
+      <div class="container">
+        <h2 class="section-title">Traveler Stories</h2>
+        <p class="section-subtitle">Real experiences and feedback from explorers who walked the path less traveled.</p>
+        
+        <div class="stories-grid grid-3">
+          <div class="story-card glass-effect">
+            <div class="story-quote"><i class="fas fa-quote-left"></i></div>
+            <p class="story-text">"Wading through the freezing waters of Oneonta Gorge was one of the most exhilarating things I've done in years. The view at the end made every second worth it."</p>
+            <div class="story-user">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&h=100&q=80" alt="Sarah J." class="story-avatar">
+              <div>
+                <h4 class="story-username">Sarah Jenkins</h4>
+                <div class="story-rating">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="story-card glass-effect">
+            <div class="story-quote"><i class="fas fa-quote-left"></i></div>
+            <p class="story-text">"Visiting Shirakawa-go in winter is like entering a real-life fairytale. The snow is incredibly deep, and the hospitality at the traditional guesthouse was warm and unforgettable."</p>
+            <div class="story-user">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&h=100&q=80" alt="David L." class="story-avatar">
+              <div>
+                <h4 class="story-username">David Lin</h4>
+                <div class="story-rating">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="story-card glass-effect">
+            <div class="story-quote"><i class="fas fa-quote-left"></i></div>
+            <p class="story-text">"The Melissani lake cave is a photographer's dream. When the midday sun beams straight down into the cavern, the water lights up in colors you won't believe."</p>
+            <div class="story-user">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&h=100&q=80" alt="Elena K." class="story-avatar">
+              <div>
+                <h4 class="story-username">Elena Rostova</h4>
+                <div class="story-rating">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-2"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-container glass-effect">
+          <div class="newsletter-content">
+            <h2 class="newsletter-title">Subscribe to the Secret Letter</h2>
+            <p class="newsletter-desc">Receive offbeat destination guides, travel tips, and early access coordinates once a month. No spam, just pure discovery.</p>
+          </div>
+          <form id="newsletter-form" class="newsletter-form">
+            <input type="email" id="newsletter-email" class="glass-effect" placeholder="Enter your email address" required autocomplete="off">
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Component -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-logo">
+            <i class="fa-solid fa-compass"></i>
+            <span>Hidden Places</span>
+          </a>
+          <p class="footer-desc">Discover the extraordinary hidden gems, secret travel locations, and unique cultural experiences away from mainstream tourist crowds.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="explore.html" class="footer-link">Explore Places</a></li>
+            <li><a href="map.html" class="footer-link">Interactive Map</a></li>
+            <li><a href="dashboard.html" class="footer-link">User Dashboard</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="footer-title">Categories</h4>
+          <ul class="footer-links">
+            <li><a href="explore.html?category=Waterfalls" class="footer-link">Waterfalls</a></li>
+            <li><a href="explore.html?category=Beaches" class="footer-link">Secret Beaches</a></li>
+            <li><a href="explore.html?category=Mountains" class="footer-link">Mountains</a></li>
+            <li><a href="explore.html?category=Villages" class="footer-link">Villages</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="footer-title">Contact</h4>
+          <ul class="footer-links">
+            <li><span class="footer-info"><i class="fas fa-envelope"></i> hello@hiddenplaces.com</span></li>
+            <li><span class="footer-info"><i class="fas fa-phone"></i> +1 (555) 019-2834</span></li>
+            <li><span class="footer-info"><i class="fas fa-map-marker-alt"></i> Offbeat St 101, Horizon City</span></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Hidden Places Explorer. All rights reserved. Made for adventurous souls.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/mockData.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/mockApi.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

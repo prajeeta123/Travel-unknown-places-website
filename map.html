@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View unexplored waterfalls, secret beaches, hidden villages, and caves on a global interactive map.">
+  <title>Interactive Map Discovery - Hidden Places Explorer</title>
+  
+  <!-- CDNs: FontAwesome, Google Fonts, and Leaflet CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/map-page.css">
+</head>
+<body>
+
+  <!-- Sticky Navigation Header -->
+  <header class="header scrolled">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-compass"></i>
+        <span>Hidden Places</span>
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="explore.html" class="nav-link">Explore</a>
+        <a href="map.html" class="nav-link active">Interactive Map</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Injected dynamically via app.js -->
+        <div class="theme-toggle" title="Toggle Theme">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </div>
+      </div>
+      
+      <div class="mobile-nav-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Map Container -->
+  <main class="map-main">
+    <div class="map-layout">
+      
+      <!-- Collapsible Map Sidebar list -->
+      <aside class="map-sidebar glass-effect" id="map-sidebar">
+        <div class="map-sidebar-header">
+          <h3><i class="fa-solid fa-earth-americas"></i> Secret Locations</h3>
+          <button class="map-close-sidebar-btn" id="map-close-sidebar-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <!-- Category Filter inside Map Sidebar -->
+        <div class="map-sidebar-filter">
+          <label for="map-category-select">Filter by Category</label>
+          <select id="map-category-select">
+            <option value="All">All Categories</option>
+            <option value="Waterfalls">Waterfalls</option>
+            <option value="Beaches">Beaches</option>
+            <option value="Mountains">Mountains</option>
+            <option value="Forests">Forests</option>
+            <option value="Villages">Villages</option>
+            <option value="Lakes">Lakes</option>
+            <option value="Caves">Caves</option>
+            <option value="Desert Gems">Desert Gems</option>
+          </select>
+        </div>
+
+        <!-- List items -->
+        <div class="map-locations-list" id="map-locations-list">
+          <!-- Locations dynamically rendered -->
+        </div>
+      </aside>
+
+      <!-- Main Map Box -->
+      <section class="map-container-section">
+        <!-- Sidebar Toggle Trigger Button for Mobile -->
+        <button class="map-open-sidebar-btn btn btn-primary" id="map-open-sidebar-btn">
+          <i class="fa-solid fa-list"></i> Show List
+        </button>
+        
+        <!-- Leaflet Map Node -->
+        <div id="leaflet-explore-map"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Scripts: Leaflet JS and map script -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/mockData.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/mockApi.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/map-page.js"></script>
+</body>
+</html>

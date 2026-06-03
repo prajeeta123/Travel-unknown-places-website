@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage destinations, moderate reviews, view metrics and update user privileges.">
+  <title>Admin Panel - Hidden Places Explorer</title>
+  
+  <!-- CDNs: FontAwesome, Google Fonts, and Chart.js -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- Sticky Navigation Header -->
+  <header class="header scrolled">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-compass"></i>
+        <span>Hidden Places</span>
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="explore.html" class="nav-link">Explore</a>
+        <a href="map.html" class="nav-link">Interactive Map</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Injected dynamically via app.js -->
+        <div class="theme-toggle" title="Toggle Theme">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </div>
+      </div>
+      
+      <div class="mobile-nav-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Portal Layout -->
+  <main class="admin-main container">
+    <div class="admin-header-section">
+      <h1>Admin Portal</h1>
+      <p>Oversee system metrics, manage listings, moderate reviews, and adjust user privileges.</p>
+    </div>
+
+    <!-- Admin Tab Navigation -->
+    <div class="admin-tabs glass-effect">
+      <button class="adm-tab active" data-tab="tab-stats"><i class="fas fa-chart-line"></i> Statistics</button>
+      <button class="adm-tab" data-tab="tab-dests"><i class="fas fa-map-location-dot"></i> Destinations</button>
+      <button class="adm-tab" data-tab="tab-reviews"><i class="fas fa-comments"></i> Reviews</button>
+      <button class="adm-tab" data-tab="tab-users"><i class="fas fa-users-cog"></i> Users</button>
+    </div>
+
+    <!-- Panel 1: Statistics -->
+    <div class="adm-panel active" id="panel-stats">
+      <!-- Overview Numbers -->
+      <div class="stats-overview-grid grid-4" id="stats-numbers-container">
+        <!-- Dyn pop -->
+        <div class="stat-box glass-effect">
+          <span class="stat-title">Destinations</span>
+          <h2 class="stat-number" id="stats-total-dests">0</h2>
+        </div>
+        <div class="stat-box glass-effect">
+          <span class="stat-title">Reviews</span>
+          <h2 class="stat-number" id="stats-total-reviews">0</h2>
+        </div>
+        <div class="stat-box glass-effect">
+          <span class="stat-title">Users</span>
+          <h2 class="stat-number" id="stats-total-users">0</h2>
+        </div>
+        <div class="stat-box glass-effect">
+          <span class="stat-title">Avg Rating</span>
+          <h2 class="stat-number" id="stats-avg-rating">0.0</h2>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="charts-grid grid-2">
+        <div class="chart-card glass-effect">
+          <h3>Category Distribution</h3>
+          <div class="chart-canvas-wrapper">
+            <canvas id="category-chart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card glass-effect">
+          <h3>Review Ratings Distribution</h3>
+          <div class="chart-canvas-wrapper">
+            <canvas id="ratings-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Destinations CRUD -->
+    <div class="adm-panel" id="panel-dests" style="display: none;">
+      <div class="panel-actions-row">
+        <h3>Manage Listings</h3>
+        <button class="btn btn-primary btn-sm" id="add-dest-btn"><i class="fas fa-plus"></i> Add Place</button>
+      </div>
+
+      <div class="table-card glass-effect">
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Place Name</th>
+                <th>Category</th>
+                <th>Country</th>
+                <th>Rating</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-dests-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3: Reviews Moderation -->
+    <div class="adm-panel" id="panel-reviews" style="display: none;">
+      <h3>Reviews Moderation</h3>
+      <div class="table-card glass-effect">
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Reviewer</th>
+                <th>Destination</th>
+                <th>Stars</th>
+                <th>Comment</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-reviews-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 4: Users Management -->
+    <div class="adm-panel" id="panel-users" style="display: none;">
+      <h3>User Access Management</h3>
+      <div class="table-card glass-effect">
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Avatar</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Destination Modal -->
+  <div class="modal dest-modal" id="dest-modal">
+    <div class="modal-close" id="close-dest-modal"><i class="fas fa-times"></i></div>
+    <div class="modal-container dest-modal-container">
+      <h2 id="dest-modal-title">Add Secret Destination</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">Input details accurately to publish a new secret coordinates entry.</p>
+      
+      <form id="dest-form">
+        <input type="hidden" id="dest-form-id">
+        
+        <div class="grid-2" style="gap:1rem;">
+          <div class="form-group">
+            <label for="dest-name">Destination Name</label>
+            <input type="text" id="dest-name" required placeholder="e.g. Secret Cave">
+          </div>
+          <div class="form-group">
+            <label for="dest-country">Country</label>
+            <input type="text" id="dest-country" required placeholder="e.g. Iceland">
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:1rem;">
+          <div class="form-group">
+            <label for="dest-category">Category</label>
+            <select id="dest-category">
+              <option value="Waterfalls">Waterfalls</option>
+              <option value="Beaches">Beaches</option>
+              <option value="Mountains">Mountains</option>
+              <option value="Forests">Forests</option>
+              <option value="Villages">Villages</option>
+              <option value="Lakes">Lakes</option>
+              <option value="Caves">Caves</option>
+              <option value="Desert Gems">Desert Gems</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dest-duration">Duration</label>
+            <input type="text" id="dest-duration" placeholder="e.g. 1-2 Days or 4 Hours">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="dest-desc">Long Description</label>
+          <textarea id="dest-desc" rows="3" required placeholder="Provide a detailed outline of the spot..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="dest-history">History & Origins</label>
+          <textarea id="dest-history" rows="2" placeholder="Tell us how it was formed or its folklore..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="dest-tips">Travel Tips (Separate with commas or dots)</label>
+          <textarea id="dest-tips" rows="2" placeholder="e.g. Bring water. Wear boots."></textarea>
+        </div>
+
+        <div class="grid-2" style="gap:1rem;">
+          <div class="form-group">
+            <label for="dest-lat">Latitude</label>
+            <input type="number" step="any" id="dest-lat" required placeholder="e.g. 64.1265">
+          </div>
+          <div class="form-group">
+            <label for="dest-lon">Longitude</label>
+            <input type="number" step="any" id="dest-lon" required placeholder="e.g. -21.8174">
+          </div>
+        </div>
+
+        <div class="grid-3" style="gap:1rem;">
+          <div class="form-group">
+            <label for="dest-difficulty">Difficulty</label>
+            <select id="dest-difficulty">
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dest-season">Best Season</label>
+            <select id="dest-season">
+              <option value="Spring">Spring</option>
+              <option value="Summer">Summer</option>
+              <option value="Autumn">Autumn</option>
+              <option value="Winter">Winter</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dest-budget">Budget</label>
+            <select id="dest-budget">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="dest-images">Image URL (Main visual image)</label>
+          <input type="url" id="dest-images" placeholder="https://images.unsplash.com/photo-...">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Save Destination</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer Component -->
+  <footer class="footer" style="margin-top: 5rem;">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Hidden Places Explorer. Admin Portal.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/mockData.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/mockApi.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

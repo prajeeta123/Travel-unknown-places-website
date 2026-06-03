@@ -1,0 +1,221 @@
+/* Admin Page Specific Styling */
+
+.admin-main {
+  margin-top: 6.5rem; /* Navbar offset + spacing */
+}
+
+.admin-header-section {
+  margin-bottom: 2rem;
+}
+
+.admin-header-section h1 {
+  font-size: 2.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.admin-header-section p {
+  color: var(--text-muted);
+}
+
+/* --- TABS --- */
+.admin-tabs {
+  display: flex;
+  overflow-x: auto;
+  border-radius: 16px;
+  padding: 0.35rem;
+  margin-bottom: 2rem;
+}
+
+.adm-tab {
+  flex: 1;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.adm-tab:hover {
+  color: var(--text-main);
+}
+
+.adm-tab.active {
+  background-color: var(--bg-page);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.adm-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* --- METRICS COUNTERS --- */
+.stat-box {
+  padding: 1.5rem 2rem;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Charts styles */
+.chart-card {
+  padding: 2rem;
+  border-radius: 24px;
+}
+
+.chart-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid var(--primary);
+  padding-left: 0.75rem;
+}
+
+.chart-canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 300px;
+}
+
+/* --- DATA TABLES --- */
+.panel-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table-card {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 700px;
+}
+
+.admin-table th, .admin-table td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.admin-table th {
+  background-color: rgba(226, 232, 240, 0.4);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+[data-theme="dark"] .admin-table th {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.admin-table tr:hover {
+  background-color: rgba(226, 232, 240, 0.15);
+}
+
+[data-theme="dark"] .admin-table tr:hover {
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Badges and tags */
+.role-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.role-badge.badge-admin {
+  background-color: var(--accent);
+  color: var(--white);
+}
+
+.role-badge.badge-user {
+  background-color: var(--border-color);
+  color: var(--text-muted);
+}
+
+.user-avatar-sm {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.action-buttons-flex {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Form Modals configurations */
+.dest-modal-container {
+  max-width: 650px;
+  padding: 2.5rem;
+}
+
+.dest-modal-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.dest-modal-container .form-group {
+  margin-bottom: 0;
+}
+
+.dest-modal-container input, .dest-modal-container select, .dest-modal-container textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.dest-modal-container input:focus, .dest-modal-container select:focus, .dest-modal-container textarea:focus {
+  border-color: var(--border-focus);
+}

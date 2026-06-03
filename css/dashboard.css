@@ -1,0 +1,430 @@
+/* User Dashboard Page Specific Styling */
+
+.dashboard-main {
+  margin-top: 6.5rem; /* Navbar offset + spacing */
+}
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- PROFILE SIDEBAR --- */
+.profile-sidebar {
+  border-radius: 24px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-img-container {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--primary-lightest);
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+#profile-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#profile-username {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.date-joined-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.profile-bio-box {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-main);
+  padding: 1rem;
+  background-color: var(--border-color);
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.interests-container {
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.25rem;
+}
+
+.interests-container h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.interest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.interest-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  background-color: var(--primary-lightest);
+  color: var(--primary);
+  border: 1px solid rgba(20, 184, 166, 0.2);
+}
+
+/* --- DASHBOARD CONTENT --- */
+.dashboard-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.dashboard-tabs {
+  display: flex;
+  overflow-x: auto;
+  border-radius: 16px;
+  padding: 0.35rem;
+}
+
+.dash-tab {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.dash-tab:hover {
+  color: var(--text-main);
+}
+
+.dash-tab.active {
+  background-color: var(--bg-page);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.dash-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.panel-header h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.panel-header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* --- MY REVIEWS TAB --- */
+.dashboard-reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dash-review-item {
+  padding: 1.5rem;
+  border-radius: 16px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.dash-review-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.dash-review-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.dash-review-title span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.dash-review-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.dash-review-comment {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.dash-review-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* --- TRAVEL STATS TAB --- */
+.stats-counter-card {
+  padding: 2rem;
+  border-radius: 20px;
+}
+
+.stats-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.stats-count-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.stats-info h2 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  margin-top: 0.25rem;
+}
+
+.stats-pct-box {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.stats-progress-outer {
+  width: 100%;
+  height: 12px;
+  background-color: var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.stats-progress-inner {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 6px;
+  transition: width 1s ease-out;
+}
+
+/* Checklist of destinations */
+.visited-checklist-box {
+  padding: 2rem;
+  border-radius: 20px;
+  border: 1px dashed var(--border-color);
+}
+
+.visited-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .visited-checklist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.visited-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.visited-checkbox-label:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--primary);
+}
+
+.visited-checkbox-label input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* --- AI RECOMMENDATIONS TAB --- */
+.ai-box {
+  border-radius: 20px;
+  padding: 2rem;
+  border-left: 6px solid var(--primary);
+}
+
+.ai-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.ai-icon {
+  font-size: 2.25rem;
+  color: var(--primary);
+  background-color: var(--primary-lightest);
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-rec-card {
+  padding: 1.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .ai-rec-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.ai-rec-img {
+  width: 140px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .ai-rec-img {
+    width: 100%;
+    height: 150px;
+  }
+}
+
+.ai-rec-body {
+  flex-grow: 1;
+}
+
+.ai-rec-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.ai-rec-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.ai-rec-reason {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+
+/* Edit profile modal checklist */
+.profile-modal-container {
+  max-width: 500px;
+  padding: 2.5rem;
+}
+
+.profile-modal-header {
+  margin-bottom: 2rem;
+}
+
+.profile-modal-header h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.profile-modal-header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.interests-checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background-color: var(--bg-input);
+}
+
+.interest-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.interest-checkbox-label input {
+  accent-color: var(--primary);
+}

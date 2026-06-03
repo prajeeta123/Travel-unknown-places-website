@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View your saved secret destinations, track your visited progress, and manage reviews on Hidden Places Explorer.">
+  <title>User Dashboard - Hidden Places Explorer</title>
+  
+  <!-- CDNs: FontAwesome, Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <!-- Sticky Navigation Header -->
+  <header class="header scrolled">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-compass"></i>
+        <span>Hidden Places</span>
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="explore.html" class="nav-link">Explore</a>
+        <a href="map.html" class="nav-link">Interactive Map</a>
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Injected dynamically via app.js -->
+        <div class="theme-toggle" title="Toggle Theme">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </div>
+      </div>
+      
+      <div class="mobile-nav-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Main Layout -->
+  <main class="dashboard-main container">
+    <div class="dashboard-layout" id="dashboard-container">
+      
+      <!-- Left Column: User Profile Panel -->
+      <aside class="profile-sidebar glass-effect">
+        <div class="profile-card">
+          <div class="profile-img-container">
+            <img id="profile-avatar" src="" alt="User Avatar">
+          </div>
+          <h2 id="profile-username">username</h2>
+          <span id="profile-date-joined" class="date-joined-text">Joined December 2025</span>
+          
+          <div class="profile-bio-box">
+            <p id="profile-bio">My profile bio goes here...</p>
+          </div>
+
+          <div class="interests-container">
+            <h4>Travel Interests</h4>
+            <div class="interest-tags" id="profile-interests-tags">
+              <!-- Interests tags populated dynamically -->
+            </div>
+          </div>
+
+          <button class="btn btn-secondary btn-sm" id="edit-profile-btn" style="width: 100%; margin-top: 1rem;">
+            <i class="fas fa-user-edit"></i> Edit Profile
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Column: Navigation Tabs & Tab Panels -->
+      <section class="dashboard-content">
+        <!-- Dashboard tabs navigation -->
+        <div class="dashboard-tabs glass-effect">
+          <button class="dash-tab active" data-tab="tab-favorites"><i class="fas fa-heart"></i> Saved Places</button>
+          <button class="dash-tab" data-tab="tab-reviews"><i class="fas fa-comment-dots"></i> Reviews</button>
+          <button class="dash-tab" data-tab="tab-stats"><i class="fas fa-route"></i> Travel Stats</button>
+          <button class="dash-tab" data-tab="tab-recs"><i class="fas fa-wand-magic-sparkles"></i> AI Recommendations</button>
+        </div>
+
+        <!-- Panel 1: Saved Places (Favorites Grid) -->
+        <div class="dash-panel active" id="panel-favorites">
+          <div class="panel-header">
+            <h3>Saved Places</h3>
+            <p>Your curated checklist of bookmarked secret destinations.</p>
+          </div>
+          <div class="explore-grid grid-2" id="favorites-grid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Panel 2: My Reviews -->
+        <div class="dash-panel" id="panel-reviews" style="display: none;">
+          <div class="panel-header">
+            <h3>My Reviews</h3>
+            <p>Logs and feedback you have submitted for visited locations.</p>
+          </div>
+          <div class="dashboard-reviews-list" id="dashboard-reviews-grid">
+            <!-- User written reviews -->
+          </div>
+        </div>
+
+        <!-- Panel 3: Travel Stats & Progress checklist -->
+        <div class="dash-panel" id="panel-stats" style="display: none;">
+          <div class="panel-header">
+            <h3>Travel Stats</h3>
+            <p>Track your explorer progress and check off visited secret gems.</p>
+          </div>
+          
+          <!-- Visited Counter Visual component -->
+          <div class="stats-counter-card glass-effect">
+            <div class="stats-info">
+              <div>
+                <span class="stats-count-label">Visited Places</span>
+                <h2 id="visited-count-text">0 / 0</h2>
+              </div>
+              <div class="stats-pct-box">
+                <span id="visited-pct-text">0%</span>
+              </div>
+            </div>
+            <div class="stats-progress-outer">
+              <div class="stats-progress-inner" id="visited-progress-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Places visited checklist -->
+          <div class="visited-checklist-box">
+            <h4>Checklist of Destinations</h4>
+            <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1.25rem;">Mark places as visited to update your stats counter and traveler profile score.</p>
+            <div class="visited-checklist-grid" id="visited-checklist-grid">
+              <!-- Checklist of checkboxes populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: AI Recommendations -->
+        <div class="dash-panel" id="panel-recs" style="display: none;">
+          <div class="panel-header">
+            <h3>AI travel suggestions</h3>
+            <p>Custom suggestions tailored to your travel interests.</p>
+          </div>
+          <div class="ai-box glass-effect">
+            <div class="ai-header">
+              <i class="fas fa-wand-magic-sparkles ai-icon"></i>
+              <div>
+                <h4>Explore Recommendation Model</h4>
+                <p class="text-muted" style="font-size: 0.8rem;">Analyzing interests & ratings to recommend secret gems...</p>
+              </div>
+            </div>
+            <div class="ai-content-box" id="ai-recs-container">
+              <!-- Populated dynamically based on profile interests -->
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Edit Profile Modal overlay -->
+  <div class="modal profile-modal" id="profile-modal">
+    <div class="modal-close" id="close-profile-modal"><i class="fas fa-times"></i></div>
+    <div class="modal-container profile-modal-container">
+      <div class="profile-modal-header">
+        <h2>Edit Explorer Profile</h2>
+        <p>Update your bio, photo, and travel interests tags.</p>
+      </div>
+      
+      <form id="edit-profile-form">
+        <div class="form-group">
+          <label for="edit-bio">Short Bio</label>
+          <textarea id="edit-bio" rows="3" placeholder="Tell us about your travel style..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-avatar">Profile Image URL</label>
+          <input type="url" id="edit-avatar" placeholder="https://images.unsplash.com/photo-...">
+        </div>
+
+        <div class="form-group">
+          <label>Select Interests</label>
+          <div class="interests-checkbox-grid">
+            <label class="interest-checkbox-label">
+              <input type="checkbox" name="interests" value="Waterfalls"> Waterfalls
+            </label>
+            <label class="interest-checkbox-label">
+              <input type="checkbox" name="interests" value="Beaches"> Beaches
+            </label>
+            <label class="interest-checkbox-label">
+              <input type="checkbox" name="interests" value="Mountains"> Mountains
+            </label>
+            <label class="interest-checkbox-label">
+              <input type="checkbox" name="interests" value="Forests"> Forests
+            </label>
+            <label class="interest-checkbox-label">
+              <input type="checkbox" name="interests" value="Villages"> Villages
+            </label>
+            <label class="interest-checkbox-label">
+              <input type="checkbox" name="interests" value="Lakes"> Lakes
+            </label>
+            <label class="interest-checkbox-label">
+              <input type="checkbox" name="interests" value="Caves"> Caves
+            </label>
+            <label class="interest-checkbox-label">
+              <input type="checkbox" name="interests" value="Desert Gems"> Desert Gems
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer Component -->
+  <footer class="footer" style="margin-top: 5rem;">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Hidden Places Explorer. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/mockData.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/mockApi.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

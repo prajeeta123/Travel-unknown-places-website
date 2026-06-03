@@ -1,0 +1,621 @@
+/* Details Page Specific Styling */
+
+.details-main {
+  margin-top: 6.5rem; /* Navbar offset + spacing */
+}
+
+/* Breadcrumb navigation */
+.breadcrumb {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.breadcrumb a {
+  color: var(--text-muted);
+}
+
+.breadcrumb a:hover {
+  color: var(--primary);
+}
+
+.breadcrumb .active {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+/* Page Layout */
+.details-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2.5rem;
+  align-items: start;
+  margin-bottom: 4rem;
+}
+
+@media (max-width: 992px) {
+  .details-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- LEFT COLUMN --- */
+.details-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Gallery styles */
+.gallery-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.main-img-box {
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 aspect ratio */
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--border-color);
+}
+
+#gallery-main-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.main-img-box:hover #gallery-main-img {
+  transform: scale(1.02);
+}
+
+.gallery-zoom-badge {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.thumbnail-row {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+}
+
+.thumbnail-img {
+  width: 90px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  opacity: 0.7;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.thumbnail-img:hover, .thumbnail-img.active {
+  opacity: 1;
+  border-color: var(--primary);
+  transform: scale(1.02);
+}
+
+/* Place description section */
+.place-description-section {
+  padding: 2.5rem;
+  border-radius: 24px;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+#place-name {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.place-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-divider {
+  border: none;
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 2rem 0;
+}
+
+.subsection-title {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.tips-box {
+  background-color: var(--primary-lightest);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border-left: 4px solid var(--primary);
+}
+
+.tips-list {
+  padding-left: 1.25rem;
+  list-style-type: disc;
+}
+
+.tips-list li {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.tips-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Map frame styling */
+.map-section {
+  padding: 2.5rem;
+  border-radius: 24px;
+}
+
+.details-map-container {
+  height: 380px;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  z-index: 5;
+  border: 1px solid var(--border-color);
+}
+
+/* --- REVIEWS SECTION --- */
+.reviews-section {
+  padding: 2.5rem;
+  border-radius: 24px;
+}
+
+.rating-summary-grid {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin: 2rem 0;
+  padding: 2rem;
+  background-color: rgba(226, 232, 240, 0.2);
+  border-radius: 20px;
+}
+
+[data-theme="dark"] .rating-summary-grid {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+@media (max-width: 640px) {
+  .rating-summary-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+.avg-rating-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--border-color);
+  padding-right: 2rem;
+}
+
+@media (max-width: 640px) {
+  .avg-rating-circle {
+    border-right: none;
+    padding-right: 0;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+  }
+}
+
+.avg-rating-circle h2 {
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.stars-row {
+  color: var(--star-color);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+#summary-review-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Progress bar alignment */
+.rating-bars-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rating-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.rating-bar-label {
+  width: 50px;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.rating-bar-outer {
+  flex-grow: 1;
+  height: 8px;
+  background-color: var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.rating-bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 4px;
+  width: 0;
+  transition: width 1s ease-out;
+}
+
+.rating-bar-percent {
+  width: 40px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Write review form layout */
+.write-review-box {
+  margin: 3rem 0;
+  padding: 2rem;
+  border-radius: 20px;
+  border: 1px dashed var(--border-color);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.form-group textarea {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  resize: vertical;
+}
+
+.form-group textarea:focus {
+  border-color: var(--border-focus);
+}
+
+/* Interactive Star Rating Selector */
+.star-rating-select {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.star-rating-select input {
+  display: none;
+}
+
+.star-rating-select label {
+  font-size: 1.5rem;
+  color: var(--border-color);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  margin-bottom: 0;
+}
+
+.star-rating-select label:hover,
+.star-rating-select label:hover ~ label,
+.star-rating-select input:checked ~ label {
+  color: var(--star-color);
+}
+
+/* User Reviews list item styles */
+.reviews-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.review-item {
+  border-bottom: 1px solid var(--border-color);
+  padding: 1.5rem 0;
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.review-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.review-user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.review-user-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review-user-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.review-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.review-comment {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.delete-review-btn {
+  font-size: 0.8rem;
+  color: var(--accent);
+  cursor: pointer;
+  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 500;
+}
+
+.delete-review-btn:hover {
+  text-decoration: underline;
+}
+
+/* --- RIGHT COLUMN - SIDEBAR --- */
+.details-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: sticky;
+  top: 6rem;
+}
+
+.meta-sidebar-card {
+  padding: 1.75rem;
+  border-radius: 24px;
+}
+
+.sidebar-category-badge {
+  background-color: var(--primary-lightest);
+  color: var(--primary);
+  padding: 0.35rem 0.85rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.meta-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--border-color);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.meta-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.meta-item strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.sidebar-title {
+  font-size: 1.1rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Weather Widget custom layout styling */
+.weather-now {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.weather-temp-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.temp-val {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-main);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.condition-val {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.weather-humidity {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.weather-humidity i {
+  color: #3b82f6;
+}
+
+.weather-divider {
+  border: none;
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 1.25rem 0;
+}
+
+.weather-forecast-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.forecast-day-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.forecast-day-name {
+  font-weight: 600;
+  width: 70px;
+}
+
+.forecast-day-condition {
+  color: var(--text-muted);
+  flex-grow: 1;
+  padding-left: 0.5rem;
+}
+
+.forecast-day-temps {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.forecast-temp-max {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.forecast-temp-min {
+  color: var(--text-muted);
+  margin-left: 0.35rem;
+}
+
+/* Sharing buttons layout */
+.share-buttons-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.share-buttons-grid .btn {
+  width: 100%;
+}
+
+/* Nearby list */
+.nearby-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nearby-list li {
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nearby-list li::before {
+  content: '\f105';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  color: var(--primary);
+}
